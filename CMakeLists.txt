@@ -131,55 +131,18 @@ if(BGFX_BUILD_TESTS)
 	enable_testing()
 endif()
 
-include(FetchContent)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake)
 
-FetchContent_Declare(
-	bx_source
-	GIT_REPOSITORY https://github.com/bkaradzic/bx.git
-	GIT_TAG ${BX_GIT_TAG}
-	GIT_SHALLOW FALSE
-	SOURCE_SUBDIR bgfx-cmake-no-subproject
-)
-FetchContent_Declare(
-	bimg_source
-	GIT_REPOSITORY https://github.com/bkaradzic/bimg.git
-	GIT_TAG ${BIMG_GIT_TAG}
-	GIT_SHALLOW FALSE
-	SOURCE_SUBDIR bgfx-cmake-no-subproject
-)
-FetchContent_Declare(
-	bgfx_source
-	GIT_REPOSITORY https://github.com/bkaradzic/bgfx.git
-	GIT_TAG ${BGFX_GIT_TAG}
-	GIT_SHALLOW FALSE
-	SOURCE_SUBDIR bgfx-cmake-no-subproject
-)
-
+#Double entendre?! Dep is short hand for dependancy and defenitionally means "stand in". NICE!
 foreach(dep IN ITEMS bx bimg bgfx)
 	string(TOUPPER "${dep}" DEP)
-	set(${dep}_in_tree "${CMAKE_CURRENT_SOURCE_DIR}/${dep}")
-	set(${dep}_in_tree_usable FALSE)
-	if(EXISTS "${${dep}_in_tree}/.git" AND NOT IS_DIRECTORY "${${dep}_in_tree}/.git")
-		message(WARNING "Ignoring leftover ${dep} submodule checkout at ${${dep}_in_tree}; delete it to silence this warning")
-	elseif(EXISTS "${${dep}_in_tree}/include/${dep}/${dep}.h")
-		set(${dep}_in_tree_usable TRUE)
+
+	if(NOT DEFINED CACHE{${DEP}_DIR})
+		#GET THE PARENT DIR OF THE CURRENT DIRECTORY AND THEN APPEND THE DEP TO IT
+		cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PARENT_DIR)
+		cmake_path(SET ${DEP}_DIR "${PARENT_DIR}/${dep}")
+		set(CACHE ${DEP}_DIR "${DEP}_DIR Directory")
 	endif()
-	if(DEFINED CACHE{${DEP}_DIR} AND "${${DEP}_DIR}" STREQUAL "${CMAKE_CURRENT_SOURCE_DIR}/${dep}"
-	   AND NOT ${dep}_in_tree_usable
-	)
-		unset(${DEP}_DIR CACHE)
-		unset(${DEP}_DIR)
-	endif()
-	if(${DEP}_DIR)
-		get_filename_component(${DEP}_DIR "${${DEP}_DIR}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-	elseif(${dep}_in_tree_usable)
-		set(${DEP}_DIR "${${dep}_in_tree}")
-	else()
-		FetchContent_MakeAvailable(${dep}_source)
-		FetchContent_GetProperties(${dep}_source SOURCE_DIR ${DEP}_DIR)
-	endif()
-	file(TO_CMAKE_PATH "${${DEP}_DIR}" ${DEP}_DIR)
 endforeach()
 
 # sets project version from api ver / git rev
