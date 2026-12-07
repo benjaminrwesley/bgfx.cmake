@@ -48,7 +48,10 @@ cmake_dependent_option(
 )
 cmake_dependent_option(BGFX_WITH_WAYLAND "Use Wayland backend." ON "CMAKE_SYSTEM_NAME STREQUAL Linux" OFF)
 option(BGFX_CUSTOM_TARGETS "Include convenience custom targets." ON)
-cmake_dependent_option(BGFX_CONFIG_MULTITHREADED "Build bgfx with multithreaded configuration" ON "NOT CMAKE_SYSTEM_NAME STREQUAL Emscripten" OFF)
+cmake_dependent_option(
+	BGFX_CONFIG_MULTITHREADED "Build bgfx with multithreaded configuration" ON
+	"NOT CMAKE_SYSTEM_NAME STREQUAL Emscripten" OFF
+)
 option(BGFX_CONFIG_RENDERER_WEBGPU "Enable the webgpu renderer" OFF)
 option(BGFX_CONFIG_DEBUG_ANNOTATION "Enable gfx debug annotations (default: on in debug)" OFF)
 option(BGFX_CONFIG_VIDEO "Enable hardware video decoder" ON)
@@ -72,6 +75,7 @@ bimg_parse_option(BIMG_CONFIG_PARSE_GIF "Enable GIF parsing (empty uses bimg's d
 bimg_parse_option(BIMG_CONFIG_PARSE_HDR "Enable HDR parsing (empty uses bimg's default)")
 bimg_parse_option(BIMG_CONFIG_PARSE_HEIF "Enable HEIF parsing (empty uses bimg's default; requires external libheif)")
 bimg_parse_option(BIMG_CONFIG_PARSE_JPEG "Enable JPEG parsing (empty uses bimg's default)")
+bimg_parse_option(BIMG_CONFIG_PARSE_PFM "Enable PFM parsing (empty uses bimg's default)")
 bimg_parse_option(BIMG_CONFIG_PARSE_PIC "Enable PIC parsing (empty uses bimg's default)")
 bimg_parse_option(BIMG_CONFIG_PARSE_PNG "Enable PNG parsing (empty uses bimg's default)")
 bimg_parse_option(BIMG_CONFIG_PARSE_PNM "Enable PNM parsing (empty uses bimg's default)")
