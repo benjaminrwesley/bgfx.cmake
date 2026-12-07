@@ -19,3 +19,6 @@ cmake_install.cmake
 Makefile
 install*/
 cmake-build-*/
+#local ide / build generated files
+.vs/
+cmake-build/
