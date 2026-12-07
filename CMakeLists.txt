@@ -135,8 +135,6 @@ if(BGFX_BUILD_TESTS)
 	enable_testing()
 endif()
 
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake)
-
 #Double entendre?! Dep is short hand for dependancy and defenitionally means "stand in". NICE!
 foreach(dep IN ITEMS bx bimg bgfx)
 	string(TOUPPER "${dep}" DEP)
